@@ -1,6 +1,6 @@
 {
   "name": "linkedin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LinkedIn tools for a company page and a personal profile: publish posts (text, link, pictures, video, document), read the page's posts, comments, numbers and recent activity, answer and moderate comments, react.",
   "provides": ["tool:linkedin_connect", "tool:linkedin_status", "tool:linkedin_page", "tool:linkedin_posts", "tool:linkedin_post", "tool:linkedin_comments", "tool:linkedin_activity", "tool:linkedin_publish", "tool:linkedin_edit_post", "tool:linkedin_delete_post", "tool:linkedin_comment", "tool:linkedin_edit_comment", "tool:linkedin_delete_comment", "tool:linkedin_react"],
   "files": ["linkedin.exs"],
@@ -12,5 +12,133 @@
     {"key": "writes", "label": "Allow writing", "type": "select", "options": ["no", "page", "me", "both"], "hint": "No means read only. Otherwise the agent can publish, comment, react and delete as the page, as you, or both. Each write still asks for approval unless you pre-approve it."},
     {"key": "public_url", "label": "Pepe's public address", "type": "text", "hint": "Like https://pepe.example.com. LinkedIn sends you back here after you sign in. Leave empty to use the address Pepe already knows (PEPE_PUBLIC_URL)."},
     {"key": "api_version", "label": "API version", "type": "text", "hint": "Optional. Like 202611. Leave empty for the plugin's default."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Ferramentas do LinkedIn para uma página de empresa e um perfil pessoal: publicar posts (texto, link, imagens, vídeo, documento), ler os posts da página, comentários, números e atividade recente, responder e moderar comentários, reagir.",
+      "config": {
+        "client_id": {
+          "label": "Client ID",
+          "hint": "Está na aba Auth do seu app no LinkedIn. O passo a passo está no README."
+        },
+        "client_secret": {
+          "label": "Client secret",
+          "hint": "Na mesma aba Auth. Escreva como ${ENV_VAR} para ele não ficar no arquivo de configuração."
+        },
+        "access": {
+          "label": "O que o app pode fazer",
+          "hint": "page: o app tem a Community Management API (página de empresa, e publicar como você). profile: o app só tem o Share on LinkedIn (publicar como você, nada mais)."
+        },
+        "organization_id": {
+          "label": "Número da página",
+          "hint": "O número que identifica a página da empresa (não é o nome). Depois de conectar, a ferramenta linkedin_status lista as páginas que você administra, com os números."
+        },
+        "writes": {
+          "label": "Permitir escrita",
+          "hint": "no deixa só leitura. Nas outras opções o agente pode publicar, comentar, reagir e apagar como a página (page), como você (me) ou os dois (both). Cada escrita ainda pede aprovação, a não ser que você pré-aprove."
+        },
+        "public_url": {
+          "label": "Endereço público do Pepe",
+          "hint": "Como https://pepe.exemplo.com. É para onde o LinkedIn devolve você depois do login. Deixe vazio para usar o endereço que o Pepe já conhece (PEPE_PUBLIC_URL)."
+        },
+        "api_version": {
+          "label": "Versão da API",
+          "hint": "Opcional. Como 202611. Vazio usa o padrão do plugin."
+        }
+      },
+      "text": {
+        "connected_title": "LinkedIn conectado",
+        "connected_body": "Você entrou como %{name}. Pode fechar esta aba e voltar para a conversa.",
+        "failed_title": "O LinkedIn não foi conectado",
+        "refused": "O LinkedIn respondeu: %{reason}. Peça um novo link de login e tente de novo.",
+        "your_account": "a sua conta do LinkedIn",
+        "not_a_sign_in": "Este endereço só conclui um login iniciado pelo linkedin_connect.",
+        "nothing_waiting": "Não há nenhum login em andamento. Peça um novo link de login.",
+        "link_expired": "O link de login expirou (ele vale 15 minutos). Peça um novo.",
+        "wrong_sign_in": "Este não é o login que foi iniciado. Peça um novo link de login."
+      }
+    },
+    "pt-PT": {
+      "description": "Ferramentas do LinkedIn para uma página de empresa e um perfil pessoal: publicar publicações (texto, ligação, imagens, vídeo, documento), ler as publicações da página, comentários, números e atividade recente, responder e moderar comentários, reagir.",
+      "config": {
+        "client_id": {
+          "hint": "Está no separador Auth da tua aplicação no LinkedIn. O passo a passo está no README."
+        },
+        "client_secret": {
+          "hint": "No mesmo separador Auth. Escreve como ${ENV_VAR} para não ficar no ficheiro de configuração."
+        },
+        "access": {
+          "label": "O que a aplicação pode fazer",
+          "hint": "page: a aplicação tem a Community Management API (página de empresa, e publicar em teu nome). profile: a aplicação só tem o Share on LinkedIn (publicar em teu nome, mais nada)."
+        },
+        "organization_id": {
+          "hint": "O número que identifica a página da empresa (não é o nome). Depois de ligares a conta, a ferramenta linkedin_status lista as páginas que administras, com os números."
+        },
+        "writes": {
+          "hint": "no deixa só leitura. Nas outras opções o agente pode publicar, comentar, reagir e apagar como a página (page), em teu nome (me) ou ambos (both). Cada escrita continua a pedir aprovação, a menos que a pré-aproves."
+        },
+        "public_url": {
+          "hint": "Como https://pepe.exemplo.com. É para onde o LinkedIn te devolve depois de iniciares sessão. Deixa vazio para usar o endereço que o Pepe já conhece (PEPE_PUBLIC_URL)."
+        },
+        "api_version": {
+          "hint": "Opcional. Como 202611. Vazio usa o valor por omissão do plugin."
+        }
+      },
+      "text": {
+        "connected_title": "LinkedIn ligado",
+        "connected_body": "Iniciaste sessão como %{name}. Podes fechar este separador e voltar à conversa.",
+        "failed_title": "O LinkedIn não ficou ligado",
+        "refused": "O LinkedIn respondeu: %{reason}. Pede uma nova ligação de início de sessão e tenta outra vez.",
+        "your_account": "a tua conta do LinkedIn",
+        "not_a_sign_in": "Este endereço só conclui um início de sessão começado pelo linkedin_connect.",
+        "nothing_waiting": "Não há nenhum início de sessão em curso. Pede uma nova ligação.",
+        "link_expired": "A ligação de início de sessão expirou (dura 15 minutos). Pede uma nova.",
+        "wrong_sign_in": "Este não é o início de sessão que foi começado. Pede uma nova ligação."
+      }
+    },
+    "es": {
+      "description": "Herramientas de LinkedIn para una página de empresa y un perfil personal: publicar (texto, enlace, imágenes, vídeo, documento), leer las publicaciones de la página, comentarios, cifras y actividad reciente, responder y moderar comentarios, reaccionar.",
+      "config": {
+        "client_id": {
+          "label": "Client ID",
+          "hint": "Está en la pestaña Auth de tu app en LinkedIn. El paso a paso está en el README."
+        },
+        "client_secret": {
+          "label": "Client secret",
+          "hint": "En la misma pestaña Auth. Escríbelo como ${ENV_VAR} para que no quede en el archivo de configuración."
+        },
+        "access": {
+          "label": "Qué puede hacer la app",
+          "hint": "page: la app tiene la Community Management API (página de empresa, y publicar en tu nombre). profile: la app solo tiene Share on LinkedIn (publicar en tu nombre, nada más)."
+        },
+        "organization_id": {
+          "label": "Número de la página",
+          "hint": "El número que identifica la página de empresa (no es el nombre). Después de conectar, la herramienta linkedin_status lista las páginas que administras, con sus números."
+        },
+        "writes": {
+          "label": "Permitir escritura",
+          "hint": "no deja solo lectura. Con las otras opciones el agente puede publicar, comentar, reaccionar y borrar como la página (page), en tu nombre (me) o ambos (both). Cada escritura sigue pidiendo aprobación, salvo que la apruebes de antemano."
+        },
+        "public_url": {
+          "label": "Dirección pública de Pepe",
+          "hint": "Como https://pepe.ejemplo.com. Es adonde LinkedIn te devuelve después de iniciar sesión. Déjalo vacío para usar la dirección que Pepe ya conoce (PEPE_PUBLIC_URL)."
+        },
+        "api_version": {
+          "label": "Versión de la API",
+          "hint": "Opcional. Como 202611. Vacío usa el valor por defecto del plugin."
+        }
+      },
+      "text": {
+        "connected_title": "LinkedIn conectado",
+        "connected_body": "Has iniciado sesión como %{name}. Puedes cerrar esta pestaña y volver a la conversación.",
+        "failed_title": "LinkedIn no se conectó",
+        "refused": "LinkedIn respondió: %{reason}. Pide un nuevo enlace de inicio de sesión e inténtalo otra vez.",
+        "your_account": "tu cuenta de LinkedIn",
+        "not_a_sign_in": "Esta dirección solo termina un inicio de sesión que empezó linkedin_connect.",
+        "nothing_waiting": "No hay ningún inicio de sesión en curso. Pide un nuevo enlace.",
+        "link_expired": "El enlace de inicio de sesión caducó (dura 15 minutos). Pide uno nuevo.",
+        "wrong_sign_in": "Este no es el inicio de sesión que se empezó. Pide un nuevo enlace."
+      }
+    }
+  }
 }

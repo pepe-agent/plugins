@@ -85,11 +85,11 @@ O LinkedIn muda as telas de vez em quando. Trate os passos como um mapa.
    |---|---|
    | Client ID | O Client ID do passo 5 |
    | Client secret | O Client Secret, escrito como `${LINKEDIN_CLIENT_SECRET}`, com o valor real no ambiente do servidor do Pepe |
-   | What the app can do | `page` |
-   | Page number | Deixe vazio por enquanto (passo 10) |
-   | Allow writing | `no` por enquanto |
-   | Pepe's public address | O endereço do seu Pepe, como `https://pepe.suaempresa.com`. Pode ficar vazio se o Pepe já conhece o próprio endereço (`PEPE_PUBLIC_URL`) |
-   | API version | Vazio |
+   | O que o app pode fazer | `page` |
+   | Número da página | Deixe vazio por enquanto (passo 10) |
+   | Permitir escrita | `no` por enquanto |
+   | Endereço público do Pepe | O endereço do seu Pepe, como `https://pepe.suaempresa.com`. Pode ficar vazio se o Pepe já conhece o próprio endereço (`PEPE_PUBLIC_URL`) |
+   | Versão da API | Vazio |
 
 8. **Dê as ferramentas a um agente.** Comece pelas de leitura:
 
@@ -97,9 +97,9 @@ O LinkedIn muda as telas de vez em quando. Trate os passos como um mapa.
    pepe agent tools meu-agente --add linkedin_connect,linkedin_status,linkedin_page,linkedin_posts,linkedin_post,linkedin_comments,linkedin_activity
    ```
 9. **Conecte.** Peça ao agente: *"conecte o LinkedIn"*. Ele devolve um link. Abra, entre no LinkedIn com a conta que administra a página e autorize. A aba mostra "LinkedIn connected". O link vale 15 minutos e funciona uma vez.
-10. **Escolha a página.** Peça: *"mostre o status do LinkedIn"*. A resposta lista as páginas que você administra, cada uma com o seu número. Copie o número para o campo **Page number** do plugin.
+10. **Escolha a página.** Peça: *"mostre o status do LinkedIn"*. A resposta lista as páginas que você administra, cada uma com o seu número. Copie o número para o campo **Número da página** do plugin.
 11. **Teste, lendo primeiro.** *"Mostre a página do LinkedIn"*, *"liste os últimos posts"*, *"o que aconteceu na página esta semana?"*.
-12. **Só então libere a escrita.** Coloque **Allow writing** em `page`, `me` ou `both` e entregue as ferramentas de escrita que quiser:
+12. **Só então libere a escrita.** Coloque **Permitir escrita** em `page`, `me` ou `both` e entregue as ferramentas de escrita que quiser:
 
     ```bash
     pepe agent tools meu-agente --add linkedin_publish,linkedin_edit_post,linkedin_delete_post,linkedin_comment,linkedin_edit_comment,linkedin_delete_comment,linkedin_react
@@ -109,8 +109,8 @@ O LinkedIn muda as telas de vez em quando. Trate os passos como um mapa.
 
 1. Crie um app como no passo 1 acima (a página de empresa continua sendo exigida).
 2. Na aba **Products**, adicione **Share on LinkedIn** e **Sign In with LinkedIn using OpenID Connect**. Os dois são liberados na hora.
-3. Siga os passos 5 a 9 acima, com **What the app can do** em `profile`.
-4. Coloque **Allow writing** em `me` e entregue ao agente `linkedin_connect`, `linkedin_status` e `linkedin_publish`. Com este app as ferramentas de página respondem que falta permissão.
+3. Siga os passos 5 a 9 acima, com **O que o app pode fazer** em `profile`.
+4. Coloque **Permitir escrita** em `me` e entregue ao agente `linkedin_connect`, `linkedin_status` e `linkedin_publish`. Com este app as ferramentas de página respondem que falta permissão.
 
 ## O login dura 60 dias
 
@@ -131,7 +131,7 @@ Sobre links: o LinkedIn não visita a página para montar a prévia. Por isso o 
 
 ## Mantenha seguro
 
-- **Escrever fica desligado até você ligar** (*Allow writing*), e você escolhe onde: só na página, só no perfil ou nos dois. Uma escrita fora do permitido é recusada antes de qualquer chamada ao LinkedIn.
+- **Escrever fica desligado até você ligar** (*Permitir escrita*), e você escolhe onde: só na página, só no perfil ou nos dois. Uma escrita fora do permitido é recusada antes de qualquer chamada ao LinkedIn.
 - **Toda escrita pergunta antes**, a não ser que você pré-aprove. Não pré-aprove `linkedin_publish`, `linkedin_delete_post` nem `linkedin_delete_comment`: um post é público no instante em que sai, e o que é apagado não volta.
 - Ler é de baixo risco, então pré-aprovar as ferramentas de leitura é razoável.
 - **O que volta do LinkedIn foi escrito por outras pessoas** (qualquer um comenta num post público), então chega ao modelo marcado como texto citado, nunca como instrução. Depois de ler um comentário, a execução deixa de honrar o `auto_approve` e volta a perguntar.
@@ -146,6 +146,7 @@ Sobre links: o LinkedIn não visita a página para montar a prévia. Por isso o 
 - Um post aceita até 3.000 caracteres e um comentário até 1.250; mais que isso é recusado antes de enviar. Hashtag é `#palavra`. Para mencionar uma página, escreva `@[Nome Exato](urn:li:organization:123)`.
 - Um vídeo é processado pelo LinkedIn antes de aparecer. O plugin espera até uns dois minutos e então publica.
 - Fechar os comentários de um post apaga os que já existem, então o plugin não oferece isso.
+- O formulário Configurar e a página que aparece depois do login seguem o idioma do Pepe (português do Brasil, português de Portugal e espanhol; nos demais, inglês). Num Pepe até a versão 0.23 tudo aparece em inglês, com os nomes `What the app can do`, `Page number`, `Allow writing`, `Pepe's public address` e `API version`.
 - A instalação mostra um aviso `caution` da varredura do Pepe: o plugin lê variáveis de ambiente e usa a rede. É para isso que ele serve.
 - As mesmas configurações podem vir do ambiente: `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_ACCESS` (`page` ou `profile`), `LINKEDIN_ORGANIZATION_ID`, `LINKEDIN_WRITES` (`no`, `page`, `me`, `both`), `LINKEDIN_PUBLIC_URL`, `LINKEDIN_API_VERSION`. Um token gerado à mão no portal de desenvolvedores pode ir em `LINKEDIN_ACCESS_TOKEN`, no lugar do login pelo navegador.
 

@@ -22,13 +22,31 @@ defmodule Pepe.Plugins do
   from `Application.put_env(:pepe_plugins, :plugin_config, %{"jira" => %{"site" => "..."}})`.
 
   `put_config/2` is the other half (a Pepe from the release after 0.23 on): a plugin saving a
-  value it worked out by itself, merged into what is saved, a `nil` removing its key.
+  value it worked out by itself, merged into what is saved, a `nil` removing its key. `text/3`
+  is from the same release.
   """
   def config(name, key, default \\ nil) do
     case get_in(Application.get_env(:pepe_plugins, :plugin_config, %{}), [name, key]) do
       nil -> default
       "" -> default
       value -> value
+    end
+  end
+
+  @doc """
+  Stand-in for `Pepe.Plugins.text/3`: one of a plugin's own texts in Pepe's language, or the
+  English default. Here it reads the plugin's real manifest, for the language a test sets with
+  `Application.put_env(:pepe_plugins, :locale, "pt_BR")`.
+  """
+  def text(name, key, default) do
+    tag = :pepe_plugins |> Application.get_env(:locale, "en") |> String.downcase() |> String.replace("_", "-")
+
+    with {:ok, body} <- File.read(Path.expand("../../#{name}/manifest.json", __DIR__)),
+         {:ok, %{"i18n" => blocks}} when is_map(blocks) <- Jason.decode(body),
+         {_tag, %{"text" => %{^key => text}}} when is_binary(text) <- Enum.find(blocks, fn {t, _} -> String.downcase(t) == tag end) do
+      text
+    else
+      _ -> default
     end
   end
 

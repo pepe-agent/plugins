@@ -259,9 +259,12 @@ defmodule Pepe.Plugins.LinkedInTest do
   end
 
   setup do
-    {:ok, _} = Agent.start_link(fn -> 0 end, name: :fake_linkedin_uploads)
-    {:ok, _} = Agent.start_link(fn -> 0 end, name: :fake_linkedin_polls)
-    {:ok, server} = Bandit.start_link(plug: {FakeLinkedIn, self()}, port: 0, startup_log: false)
+    # Supervised by the test, so each is gone before the next test starts one under the same name.
+    for name <- [:fake_linkedin_uploads, :fake_linkedin_polls] do
+      start_supervised!(%{id: name, start: {Agent, :start_link, [fn -> 0 end, [name: name]]}})
+    end
+
+    server = start_supervised!({Bandit, plug: {FakeLinkedIn, self()}, port: 0, startup_log: false})
     {:ok, {_addr, port}} = ThousandIsland.listener_info(server)
     base = "http://127.0.0.1:#{port}"
 
@@ -412,6 +415,40 @@ defmodule Pepe.Plugins.LinkedInTest do
 
       assert Callback.call(conn(:get, "/x"), ["other"]).status == 404
       assert Callback.call(conn(:post, "/x"), ["callback"]).status == 404
+    end
+
+    test "the page the sign-in lands on follows Pepe's language, and English is the default" do
+      on_exit(fn -> Application.delete_env(:pepe_plugins, :locale) end)
+
+      assert Callback.call(conn(:get, "/x?code=c&state=s"), ["callback"]).resp_body =~ "No sign-in is waiting"
+
+      Application.put_env(:pepe_plugins, :locale, "pt_BR")
+      assert Callback.call(conn(:get, "/x?code=c&state=s"), ["callback"]).resp_body =~ "Não há nenhum login em andamento"
+
+      {:ok, _} = LinkedInConnect.run(%{}, %{})
+      conn = Callback.call(conn(:get, "/x?code=good-code&state=#{saved("pending_state")}"), ["callback"])
+      assert conn.resp_body =~ "LinkedIn conectado"
+      assert conn.resp_body =~ "Você entrou como Sam Rivers."
+
+      Application.put_env(:pepe_plugins, :locale, "es")
+      conn = Callback.call(conn(:get, "/x?error=x&error_description=cancelado"), ["callback"])
+      assert conn.resp_body =~ "LinkedIn respondió: cancelado."
+
+      # a language the plugin does not have
+      Application.put_env(:pepe_plugins, :locale, "de")
+      assert Callback.call(conn(:get, "/x?code=c&state=s"), ["callback"]).resp_body =~ "No sign-in is waiting"
+    end
+
+    test "every translation covers the same texts and only fields the form has" do
+      manifest = "../linkedin/manifest.json" |> Path.expand(__DIR__) |> File.read!() |> Jason.decode!()
+      fields = Enum.map(manifest["config"], & &1["key"])
+      texts = manifest["i18n"]["pt-BR"]["text"] |> Map.keys() |> Enum.sort()
+
+      for {language, block} <- manifest["i18n"] do
+        assert block["text"] |> Map.keys() |> Enum.sort() == texts, language
+        assert Map.keys(block["config"]) -- fields == [], language
+        assert is_binary(block["description"]), language
+      end
     end
 
     test "what LinkedIn says back is shown as text, never as markup" do

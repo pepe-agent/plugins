@@ -146,6 +146,7 @@ About links: LinkedIn does not visit the page to build the preview. So the title
 - A post takes up to 3,000 characters and a comment up to 1,250; more is refused before anything is sent. A hashtag is `#word`. To mention a page, write `@[Exact Name](urn:li:organization:123)`.
 - LinkedIn processes a video before showing it. The plugin waits up to about two minutes and then publishes.
 - Closing the comments on a post deletes the ones already there, so the plugin does not offer it.
+- The Configure form and the page shown after signing in follow Pepe's language (Brazilian Portuguese, Portuguese from Portugal and Spanish; English otherwise). On a Pepe up to 0.23 everything shows in English.
 - Installing shows a `caution` from Pepe's scan: the plugin reads environment variables and uses the network. That is what it is for.
 - The same settings can come from the environment: `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET`, `LINKEDIN_ACCESS` (`page` or `profile`), `LINKEDIN_ORGANIZATION_ID`, `LINKEDIN_WRITES` (`no`, `page`, `me`, `both`), `LINKEDIN_PUBLIC_URL`, `LINKEDIN_API_VERSION`. A token made by hand in the developer portal can go in `LINKEDIN_ACCESS_TOKEN`, in place of the browser sign-in.
 

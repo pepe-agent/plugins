@@ -570,15 +570,26 @@ defmodule Pepe.Plugins.LinkedIn.Callback do
     params = fetch_query_params(conn).query_params
 
     case finish(params) do
-      {:ok, name} -> page(conn, 200, "LinkedIn connected", "Signed in as #{name}. You can close this tab and go back to the conversation.")
-      {:error, message} -> page(conn, 400, "LinkedIn was not connected", message)
+      {:ok, name} ->
+        body =
+          "connected_body"
+          |> t("Signed in as %{name}. You can close this tab and go back to the conversation.")
+          |> String.replace("%{name}", name)
+
+        page(conn, 200, t("connected_title", "LinkedIn connected"), body)
+
+      {:error, message} ->
+        page(conn, 400, t("failed_title", "LinkedIn was not connected"), message)
     end
   end
 
   def call(conn, _path), do: conn |> put_resp_content_type("text/plain") |> send_resp(404, "not found")
 
   defp finish(%{"error" => error} = params) do
-    {:error, "LinkedIn answered: #{params["error_description"] || error}. Ask for a new sign-in link and try again."}
+    {:error,
+     "refused"
+     |> t("LinkedIn answered: %{reason}. Ask for a new sign-in link and try again.")
+     |> String.replace("%{reason}", params["error_description"] || error)}
   end
 
   defp finish(%{"code" => code, "state" => state}) when is_binary(code) and is_binary(state) do
@@ -602,22 +613,29 @@ defmodule Pepe.Plugins.LinkedIn.Callback do
           {:ok, who.name}
 
         {:error, _} ->
-          {:ok, "your LinkedIn account"}
+          {:ok, t("your_account", "your LinkedIn account")}
       end
     end
   end
 
-  defp finish(_params), do: {:error, "This address only finishes a sign-in that linkedin_connect started."}
+  defp finish(_params), do: {:error, t("not_a_sign_in", "This address only finishes a sign-in that linkedin_connect started.")}
 
   defp expected?(state) do
     pending = Client.setting("pending_state")
     age = System.system_time(:second) - (Client.to_int(Client.setting("pending_state_at")) || 0)
 
     cond do
-      not is_binary(pending) -> {:error, "No sign-in is waiting. Ask for a new sign-in link."}
-      age > @valid_for -> {:error, "The sign-in link expired (it lasts 15 minutes). Ask for a new one."}
-      not Plug.Crypto.secure_compare(pending, state) -> {:error, "This is not the sign-in that was started. Ask for a new sign-in link."}
-      true -> :ok
+      not is_binary(pending) ->
+        {:error, t("nothing_waiting", "No sign-in is waiting. Ask for a new sign-in link.")}
+
+      age > @valid_for ->
+        {:error, t("link_expired", "The sign-in link expired (it lasts 15 minutes). Ask for a new one.")}
+
+      not Plug.Crypto.secure_compare(pending, state) ->
+        {:error, t("wrong_sign_in", "This is not the sign-in that was started. Ask for a new sign-in link.")}
+
+      true ->
+        :ok
     end
   end
 
@@ -631,6 +649,12 @@ defmodule Pepe.Plugins.LinkedIn.Callback do
   end
 
   defp escape(text), do: text |> to_string() |> Plug.HTML.html_escape()
+
+  # This page is read by a person, so it follows Pepe's language (the manifest's "i18n" block).
+  # A Pepe that cannot translate a plugin yet shows the English.
+  defp t(key, english) do
+    if function_exported?(Pepe.Plugins, :text, 3), do: Pepe.Plugins.text("linkedin", key, english), else: english
+  end
 end
 
 defmodule Pepe.Plugins.LinkedInConnect do
