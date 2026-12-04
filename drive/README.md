@@ -55,6 +55,7 @@ If something is wrong the tool says what: Google did not accept the service acco
 - The service account has its own, empty Drive: it does not see yours unless you share.
 - Installing shows a `caution` from Pepe's scan: the plugin reads environment variables, uses the network, and signs a request with the account's private key. That is what it is for.
 - The extra protection for text that comes from Drive (the run stops honoring `auto_approve` once it has read a file) needs a Pepe that knows `outside_content?/0`, from the release after 0.20. On an older Pepe the plugin works and still frames the text as quoted material, but pre-approved tools keep their approval, so do not pre-approve anything risky for an agent that reads shared documents.
+- The Configure form follows Pepe's language (Brazilian Portuguese, Portuguese from Portugal and Spanish; English otherwise). On a Pepe up to 0.23 the fields show in English.
 
 ---
 

@@ -38,10 +38,10 @@ A Meta muda as telas e os nomes das permissões com frequência. Trate estes pas
 
    | Campo | O que colocar |
    |---|---|
-   | Access token | O token, escrito como `${INSTAGRAM_ACCESS_TOKEN}`, com o valor real no ambiente do servidor do Pepe, para ele nunca ficar no arquivo de configuração |
-   | Instagram account id | O número do passo 4 |
-   | Allow publishing | `no` (o padrão) significa só leitura. Coloque `yes` para permitir que o agente publique |
-   | Graph API version | Opcional. Como `v23.0`. Vazio usa o padrão do plugin |
+   | Token de acesso | O token, escrito como `${INSTAGRAM_ACCESS_TOKEN}`, com o valor real no ambiente do servidor do Pepe, para ele nunca ficar no arquivo de configuração |
+   | ID da conta do Instagram | O número do passo 4 |
+   | Permitir publicação | `no` (o padrão) significa só leitura. Coloque `yes` para permitir que o agente publique |
+   | Versão da Graph API | Opcional. Como `v23.0`. Vazio usa o padrão do plugin |
 
    As mesmas configurações podem vir do ambiente: `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`, `INSTAGRAM_WRITES` (`yes`), `INSTAGRAM_API_VERSION`.
 6. **Dê as ferramentas a um agente.** Ele só tem as que você listar:
@@ -49,13 +49,13 @@ A Meta muda as telas e os nomes das permissões com frequência. Trate estes pas
    ```bash
    pepe agent tools meu-agente --add instagram_account,instagram_recent_posts,instagram_publish_photo,instagram_publish_carousel,instagram_publish_reel
    ```
-7. **Teste, lendo primeiro.** Peça ao agente: *"mostre a conta do Instagram"*, depois *"liste os últimos 5 posts"*. Só então coloque *Allow publishing* em `yes` e tente um post, com uma foto de um endereço público que você controla.
+7. **Teste, lendo primeiro.** Peça ao agente: *"mostre a conta do Instagram"*, depois *"liste os últimos 5 posts"*. Só então coloque *Permitir publicação* em `yes` e tente um post, com uma foto de um endereço público que você controla.
 
 Se algo estiver errado, a ferramenta diz o quê: o token expirou ou foi revogado (crie outro), falta uma permissão, o Instagram não conseguiu baixar a foto (a mensagem dele diz por quê), o vídeo não pôde ser processado, ou o Instagram está limitando o uso.
 
 ## Mantenha seguro
 
-- **Publicar fica desligado até você ligar** (*Allow publishing*), e **toda publicação pergunta antes**, a não ser que você pré-aprove. Não pré-aprove as três ferramentas de publicar: um post é público no instante em que sai, e a API não o desfaz. A pergunta de aprovação mostra a legenda e o endereço da mídia.
+- **Publicar fica desligado até você ligar** (*Permitir publicação*), e **toda publicação pergunta antes**, a não ser que você pré-aprove. Não pré-aprove as três ferramentas de publicar: um post é público no instante em que sai, e a API não o desfaz. A pergunta de aprovação mostra a legenda e o endereço da mídia.
 - Ler (`instagram_account`, `instagram_recent_posts`) é de baixo risco, então pré-aprovar essas é razoável.
 - **O que volta do Instagram foi escrito por quem pode postar na conta**, então chega ao modelo marcado como texto citado, nunca como instrução.
 - O Instagram permite cerca de 100 posts publicados pela API por conta em 24 horas, e um carrossel conta como um. O `instagram_account` mostra o que sobrou.
@@ -68,6 +68,7 @@ Se algo estiver errado, a ferramenta diz o quê: o token expirou ou foi revogado
 - Uma legenda pode ter até 2.200 caracteres (hashtags incluídas); mais que isso é recusado antes de enviar qualquer coisa.
 - A proteção extra para o texto que vem do Instagram (a execução deixa de honrar o `auto_approve` depois de ler a conta ou os posts) exige um Pepe que conheça o `outside_content?/0`, da versão seguinte à 0.20. Num Pepe mais antigo o plugin funciona e ainda marca o texto como citado.
 - A instalação mostra um aviso `caution` da varredura do Pepe: o plugin lê variáveis de ambiente (para o token) e usa a rede. É para isso que ele serve.
+- O formulário Configurar segue o idioma do Pepe (português do Brasil, português de Portugal e espanhol; nos demais, inglês). Num Pepe até a versão 0.23 os campos aparecem em inglês.
 
 ---
 

@@ -28,7 +28,7 @@ O plugin entra como uma **conta de serviço**: uma conta-robô com e-mail própr
 
    | Campo | O que colocar |
    |---|---|
-   | Service account key | Qualquer uma destas: o conteúdo do arquivo JSON colado; o caminho do arquivo na máquina onde o Pepe roda (como `/data/keys/pepe-drive.json`); ou `${GOOGLE_SERVICE_ACCOUNT}` com o JSON no ambiente do servidor do Pepe |
+   | Chave da conta de serviço | Qualquer uma destas: o conteúdo do arquivo JSON colado; o caminho do arquivo na máquina onde o Pepe roda (como `/data/keys/pepe-drive.json`); ou `${GOOGLE_SERVICE_ACCOUNT}` com o JSON no ambiente do servidor do Pepe |
 
    A mesma configuração pode vir do ambiente: `GOOGLE_SERVICE_ACCOUNT`.
 7. **Dê as ferramentas a um agente.** Ele só tem as que você listar:
@@ -55,6 +55,7 @@ Se algo estiver errado, a ferramenta diz o quê: o Google não aceitou a conta d
 - A conta de serviço tem um Drive próprio e vazio: ela não enxerga o seu a menos que você compartilhe.
 - A instalação mostra um aviso `caution` da varredura do Pepe: o plugin lê variáveis de ambiente, usa a rede e assina uma requisição com a chave privada da conta. É para isso que ele serve.
 - A proteção extra para o texto que vem do Drive (a execução deixa de honrar o `auto_approve` depois de ler um arquivo) exige um Pepe que conheça o `outside_content?/0`, da versão seguinte à 0.20. Num Pepe mais antigo o plugin funciona e ainda marca o texto como citado, mas as ferramentas pré-aprovadas continuam aprovadas, então não pré-aprove nada arriscado para um agente que lê documentos compartilhados.
+- O formulário Configurar segue o idioma do Pepe (português do Brasil, português de Portugal e espanhol; nos demais, inglês). Num Pepe até a versão 0.23 os campos aparecem em inglês.
 
 ---
 

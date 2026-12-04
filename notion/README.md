@@ -55,6 +55,7 @@ If something is wrong the tool says what: Notion did not accept the token, the p
 - It uses Notion API version `2022-06-28`.
 - Installing shows a `caution` from Pepe's scan: the plugin reads environment variables (for the token) and uses the network. That is what it is for.
 - The extra protection for text that comes from Notion (the run stops honoring `auto_approve` once it has read a page) needs a Pepe that knows `outside_content?/0`, from the release after 0.20. On an older Pepe the plugin works and still frames the text as quoted material, but pre-approved tools keep their approval, so do not pre-approve anything risky for an agent that reads shared pages.
+- The Configure form follows Pepe's language (Brazilian Portuguese, Portuguese from Portugal and Spanish; English otherwise). On a Pepe up to 0.23 the fields show in English.
 
 ---
 

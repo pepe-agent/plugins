@@ -1,10 +1,39 @@
 {
   "name": "drive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Drive tools (read only): search files and list a folder, and read a Doc, Sheet, Slides deck or text file as text.",
   "provides": ["tool:drive_search", "tool:drive_get_file"],
   "files": ["drive.exs"],
   "config": [
     {"key": "service_account", "label": "Service account key", "type": "secret", "hint": "The key file Google gives you for a service account: paste its JSON, or give the path to the file on the Pepe server, or write ${ENV_VAR}. Share the folders it should read with the account's e-mail. It sees only what is shared with it."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Ferramentas do Google Drive (só leitura): buscar arquivos e listar uma pasta, e ler um Documento, uma Planilha, uma Apresentação ou um arquivo de texto como texto.",
+      "config": {
+        "service_account": {
+          "label": "Chave da conta de serviço",
+          "hint": "O arquivo de chave que o Google entrega para uma conta de serviço: cole o JSON, ou informe o caminho do arquivo no servidor do Pepe, ou escreva ${ENV_VAR}. Compartilhe com o e-mail da conta as pastas que ela deve ler. Ela só enxerga o que for compartilhado com ela."
+        }
+      }
+    },
+    "pt-PT": {
+      "description": "Ferramentas do Google Drive (só leitura): pesquisar ficheiros e listar uma pasta, e ler um Documento, uma Folha de cálculo, uma Apresentação ou um ficheiro de texto como texto.",
+      "config": {
+        "service_account": {
+          "label": "Chave da conta de serviço",
+          "hint": "O ficheiro de chave que a Google entrega para uma conta de serviço: cola o JSON, ou indica o caminho do ficheiro no servidor do Pepe, ou escreve ${ENV_VAR}. Partilha com o e-mail da conta as pastas que ela deve ler. Ela só vê o que for partilhado com ela."
+        }
+      }
+    },
+    "es": {
+      "description": "Herramientas de Google Drive (solo lectura): buscar archivos y listar una carpeta, y leer un Documento, una Hoja de cálculo, una Presentación o un archivo de texto como texto.",
+      "config": {
+        "service_account": {
+          "label": "Clave de la cuenta de servicio",
+          "hint": "El archivo de clave que Google entrega para una cuenta de servicio: pega el JSON, o indica la ruta del archivo en el servidor de Pepe, o escribe ${ENV_VAR}. Comparte con el correo de la cuenta las carpetas que debe leer. Solo ve lo que se comparte con ella."
+        }
+      }
+    }
+  }
 }

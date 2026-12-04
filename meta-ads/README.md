@@ -88,3 +88,4 @@ If something is wrong the tool says what: the token expired or lacks a permissio
 - Every write asks for approval unless you pre-approve it. Do not pre-approve `meta_ads_set_status`.
 - What comes back from Meta (names, ad text, feedback) is written by other people, so it reaches the model framed as quoted material, never as instructions.
 - Some audiences are restricted by Meta (housing, employment, credit, politics). The agent must name the special ad category; it never guesses.
+- The Configure form follows Pepe's language (Brazilian Portuguese, Portuguese from Portugal and Spanish; English otherwise). On a Pepe up to 0.23 the fields show in English.

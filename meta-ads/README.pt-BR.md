@@ -57,14 +57,14 @@ A Meta muda as telas e os nomes das permissões com frequência. Use estes passo
 
    | Campo | O que colocar |
    |---|---|
-   | Access token | O token, escrito como `${META_ADS_ACCESS_TOKEN}` com o valor real no ambiente do servidor do Pepe, para nunca ficar no arquivo de configurações |
-   | Ad account id | O número do passo 5. Opcional, mas evita repetir |
-   | Facebook Page id | Deixe vazio por enquanto (veja o passo 8) |
-   | Instagram account id | Deixe vazio por enquanto (veja o passo 8) |
-   | Allow creating | `no` (padrão) é só leitura. `yes` deixa o agente criar e alterar, sempre PAUSADO |
-   | Highest daily budget | O máximo de um orçamento diário, em unidades inteiras como `50`. Obrigatório para gravar qualquer orçamento. Um orçamento total pode ser no máximo isso vezes os dias |
-   | Allow turning on | `no` (padrão): o agente nunca começa a gastar. `yes` deixa ligar o que tem orçamento dentro do limite |
-   | Graph API version | Opcional, como `v23.0` |
+   | Token de acesso | O token, escrito como `${META_ADS_ACCESS_TOKEN}` com o valor real no ambiente do servidor do Pepe, para nunca ficar no arquivo de configurações |
+   | ID da conta de anúncios | O número do passo 5. Opcional, mas evita repetir |
+   | ID da Página do Facebook | Deixe vazio por enquanto (veja o passo 8) |
+   | ID da conta do Instagram | Deixe vazio por enquanto (veja o passo 8) |
+   | Permitir criação | `no` (padrão) é só leitura. `yes` deixa o agente criar e alterar, sempre PAUSADO |
+   | Maior orçamento diário | O máximo de um orçamento diário, em unidades inteiras como `50`. Obrigatório para gravar qualquer orçamento. Um orçamento total pode ser no máximo isso vezes os dias |
+   | Permitir ativar | `no` (padrão): o agente nunca começa a gastar. `yes` deixa ligar o que tem orçamento dentro do limite |
+   | Versão da Graph API | Opcional, como `v23.0` |
 
    As mesmas configurações podem vir do ambiente: `META_ADS_ACCESS_TOKEN`, `META_ADS_ACCOUNT_ID`, `META_ADS_MAX_DAILY_BUDGET` e as demais no mesmo estilo.
 7. **Dê as ferramentas a um agente, começando pela leitura:**
@@ -75,16 +75,17 @@ A Meta muda as telas e os nomes das permissões com frequência. Use estes passo
 
    Pergunte: *"liste minhas contas de anúncio"* e *"como foram minhas campanhas nos últimos 7 dias?"*
 8. **Deixe o plugin achar os ids da Página e do Instagram.** Peça ao agente: *"mostre minhas Páginas e contas do Instagram"* (`meta_ads_pages`). Copie o id da Página, e o do Instagram do perfil que quiser, para os dois campos vazios do passo 6.
-9. **Só então ligue a escrita.** Ponha *Allow creating* em `yes`, defina um *Highest daily budget* pequeno, adicione as ferramentas de criação ao agente e peça um rascunho. Ele nasce PAUSADO: abra o link que ele devolve no Gerenciador de Anúncios e revise. Só ponha *Allow turning on* em `yes` quando confiar no fluxo; até lá você liga os rascunhos sozinho no Gerenciador.
+9. **Só então ligue a escrita.** Ponha *Permitir criação* em `yes`, defina um *Maior orçamento diário* pequeno, adicione as ferramentas de criação ao agente e peça um rascunho. Ele nasce PAUSADO: abra o link que ele devolve no Gerenciador de Anúncios e revise. Só ponha *Permitir ativar* em `yes` quando confiar no fluxo; até lá você liga os rascunhos sozinho no Gerenciador.
 
 Se algo estiver errado a ferramenta diz o quê: o token expirou ou falta uma permissão, a Página ou a conta de anúncio não foi atribuída ao Usuário do sistema, a conta não tem forma de pagamento, ou a Meta recusou o anúncio (a mensagem dela é repassada).
 
 ## Segurança (este plugin pode gastar dinheiro de verdade)
 
-- **Gravar vem desligado** até você pôr *Allow creating* em `yes`.
+- **Gravar vem desligado** até você pôr *Permitir criação* em `yes`.
 - **Tudo que o agente cria fica PAUSADO.** Nada gasta até alguém ligar.
-- **Ligar é outra chave** (*Allow turning on*), e antes de qualquer ligação o plugin confere todos os orçamentos envolvidos (o anúncio, o conjunto e a campanha) contra o *Highest daily budget*. O que passa do limite é recusado.
+- **Ligar é outra chave** (*Permitir ativar*), e antes de qualquer ligação o plugin confere todos os orçamentos envolvidos (o anúncio, o conjunto e a campanha) contra o *Maior orçamento diário*. O que passa do limite é recusado.
 - Não dá para gravar orçamento sem o limite definido, e um acima dele é recusado antes de qualquer requisição.
 - Toda gravação pede aprovação, a menos que você pré-aprove. Não pré-aprove `meta_ads_set_status`.
 - O que volta da Meta (nomes, textos de anúncio, avisos) é escrito por outras pessoas, então chega ao modelo como citação, nunca como instrução.
 - Alguns públicos são restritos pela Meta (moradia, emprego, crédito, política). O agente precisa informar a categoria especial; nunca chuta.
+- O formulário Configurar segue o idioma do Pepe (português do Brasil, português de Portugal e espanhol; nos demais, inglês). Num Pepe até a versão 0.23 os campos aparecem em inglês.

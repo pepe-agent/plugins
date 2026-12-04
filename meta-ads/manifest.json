@@ -1,6 +1,6 @@
 {
   "name": "meta-ads",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Meta Ads (Facebook and Instagram ads): read accounts, campaigns and results, find audiences, create campaigns, ad sets, creatives and ads (always paused), edit, pause, duplicate and turn on within a budget limit.",
   "provides": [
     "tool:meta_ads_accounts", "tool:meta_ads_campaigns", "tool:meta_ads_adsets", "tool:meta_ads_ads", "tool:meta_ads_insights",
@@ -19,5 +19,118 @@
     {"key": "max_daily_budget", "label": "Highest daily budget", "type": "text", "hint": "Required to write a budget: the most a daily budget may be, in whole units of the account's currency, like 50. A lifetime budget may be at most this times the days it runs."},
     {"key": "activate", "label": "Allow turning on", "type": "select", "options": ["no", "yes"], "hint": "No (the default) means the agent can never start spending: a person turns drafts on in Ads Manager. With yes, it may turn on campaigns, ad sets and ads whose budgets are within the highest daily budget. This spends real money."},
     {"key": "api_version", "label": "Graph API version", "type": "text", "hint": "Optional. Like v23.0. Leave empty for the plugin's default."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Meta Ads (anúncios do Facebook e do Instagram): ler contas, campanhas e resultados, pesquisar públicos, criar campanhas, conjuntos de anúncios, criativos e anúncios (sempre pausados), editar, pausar, duplicar e ativar dentro de um limite de orçamento.",
+      "config": {
+        "access_token": {
+          "label": "Token de acesso",
+          "hint": "Um token de acesso da Meta com ads_read (e ads_management para criar ou alterar). O token de um system user não expira. Escreva como ${ENV_VAR} para não ficar no arquivo de configuração."
+        },
+        "ad_account_id": {
+          "label": "ID da conta de anúncios",
+          "hint": "Opcional. A conta de anúncios usada quando uma chamada não diz qual: só dígitos, como 1234567890 (o Gerenciador de Anúncios mostra)."
+        },
+        "page_id": {
+          "label": "ID da Página do Facebook",
+          "hint": "A Página em nome da qual os anúncios são publicados (só dígitos). Necessário para criar anúncios."
+        },
+        "instagram_user_id": {
+          "label": "ID da conta do Instagram",
+          "hint": "Opcional. A conta do Instagram em nome da qual os anúncios também rodam (só dígitos). Os posicionamentos do Instagram precisam dela para os anúncios mostrarem o perfil do Instagram."
+        },
+        "writes": {
+          "label": "Permitir criação",
+          "hint": "no deixa só leitura. Com yes, o agente pode criar e alterar campanhas, conjuntos de anúncios, criativos e anúncios, mas tudo o que ele cria fica PAUSADO. Cada ação ainda pede aprovação, a não ser que você pré-aprove."
+        },
+        "max_daily_budget": {
+          "label": "Maior orçamento diário",
+          "hint": "Obrigatório para definir um orçamento: o máximo que um orçamento diário pode ter, em unidades inteiras da moeda da conta, como 50. Um orçamento total pode ser no máximo esse valor vezes os dias de veiculação."
+        },
+        "activate": {
+          "label": "Permitir ativar",
+          "hint": "no (o padrão) significa que o agente nunca começa a gastar: uma pessoa ativa os rascunhos no Gerenciador de Anúncios. Com yes, ele pode ativar campanhas, conjuntos e anúncios cujos orçamentos caibam no maior orçamento diário. Isso gasta dinheiro de verdade."
+        },
+        "api_version": {
+          "label": "Versão da Graph API",
+          "hint": "Opcional. Como v23.0. Vazio usa o padrão do plugin."
+        }
+      }
+    },
+    "pt-PT": {
+      "description": "Meta Ads (anúncios do Facebook e do Instagram): ler contas, campanhas e resultados, pesquisar públicos, criar campanhas, conjuntos de anúncios, criativos e anúncios (sempre em pausa), editar, pausar, duplicar e ativar dentro de um limite de orçamento.",
+      "config": {
+        "access_token": {
+          "label": "Token de acesso",
+          "hint": "Um token de acesso da Meta com ads_read (e ads_management para criar ou alterar). O token de um system user não expira. Escreve como ${ENV_VAR} para não ficar no ficheiro de configuração."
+        },
+        "ad_account_id": {
+          "label": "ID da conta de anúncios",
+          "hint": "Opcional. A conta de anúncios usada quando uma chamada não indica qual: só dígitos, como 1234567890 (o Gestor de Anúncios mostra-o)."
+        },
+        "page_id": {
+          "label": "ID da Página do Facebook",
+          "hint": "A Página em nome da qual os anúncios são publicados (só dígitos). Necessário para criar anúncios."
+        },
+        "instagram_user_id": {
+          "label": "ID da conta do Instagram",
+          "hint": "Opcional. A conta do Instagram em nome da qual os anúncios também correm (só dígitos). Os posicionamentos do Instagram precisam dela para os anúncios mostrarem o perfil do Instagram."
+        },
+        "writes": {
+          "label": "Permitir criação",
+          "hint": "no deixa só leitura. Com yes, o agente pode criar e alterar campanhas, conjuntos de anúncios, criativos e anúncios, mas tudo o que cria fica EM PAUSA. Cada ação continua a pedir aprovação, a menos que a pré-aproves."
+        },
+        "max_daily_budget": {
+          "label": "Orçamento diário máximo",
+          "hint": "Obrigatório para definir um orçamento: o máximo que um orçamento diário pode ter, em unidades inteiras da moeda da conta, como 50. Um orçamento total pode ser no máximo este valor vezes os dias em que corre."
+        },
+        "activate": {
+          "label": "Permitir ativar",
+          "hint": "no (o valor por omissão) significa que o agente nunca começa a gastar: é uma pessoa que ativa os rascunhos no Gestor de Anúncios. Com yes, pode ativar campanhas, conjuntos e anúncios cujos orçamentos caibam no orçamento diário máximo. Isto gasta dinheiro a sério."
+        },
+        "api_version": {
+          "label": "Versão da Graph API",
+          "hint": "Opcional. Como v23.0. Vazio usa o valor por omissão do plugin."
+        }
+      }
+    },
+    "es": {
+      "description": "Meta Ads (anuncios de Facebook e Instagram): leer cuentas, campañas y resultados, buscar públicos, crear campañas, conjuntos de anuncios, creatividades y anuncios (siempre en pausa), editar, pausar, duplicar y activar dentro de un límite de presupuesto.",
+      "config": {
+        "access_token": {
+          "label": "Token de acceso",
+          "hint": "Un token de acceso de Meta con ads_read (y ads_management para crear o cambiar). El token de un system user no caduca. Escríbelo como ${ENV_VAR} para que no quede en el archivo de configuración."
+        },
+        "ad_account_id": {
+          "label": "ID de la cuenta publicitaria",
+          "hint": "Opcional. La cuenta publicitaria que se usa cuando una llamada no indica cuál: solo dígitos, como 1234567890 (el Administrador de anuncios lo muestra)."
+        },
+        "page_id": {
+          "label": "ID de la Página de Facebook",
+          "hint": "La Página en cuyo nombre se publican los anuncios (solo dígitos). Hace falta para crear anuncios."
+        },
+        "instagram_user_id": {
+          "label": "ID de la cuenta de Instagram",
+          "hint": "Opcional. La cuenta de Instagram en cuyo nombre también se muestran los anuncios (solo dígitos). Las ubicaciones de Instagram la necesitan para que los anuncios muestren el perfil de Instagram."
+        },
+        "writes": {
+          "label": "Permitir crear",
+          "hint": "no deja solo lectura. Con yes, el agente puede crear y cambiar campañas, conjuntos de anuncios, creatividades y anuncios, pero todo lo que crea queda EN PAUSA. Cada acción sigue pidiendo aprobación, salvo que la apruebes de antemano."
+        },
+        "max_daily_budget": {
+          "label": "Presupuesto diario máximo",
+          "hint": "Obligatorio para fijar un presupuesto: lo máximo que puede tener un presupuesto diario, en unidades enteras de la moneda de la cuenta, como 50. Un presupuesto total puede ser como mucho este valor por los días que dure."
+        },
+        "activate": {
+          "label": "Permitir activar",
+          "hint": "no (el valor por defecto) significa que el agente nunca empieza a gastar: una persona activa los borradores en el Administrador de anuncios. Con yes, puede activar campañas, conjuntos y anuncios cuyos presupuestos entren en el presupuesto diario máximo. Esto gasta dinero de verdad."
+        },
+        "api_version": {
+          "label": "Versión de la Graph API",
+          "hint": "Opcional. Como v23.0. Vacío usa el valor por defecto del plugin."
+        }
+      }
+    }
+  }
 }

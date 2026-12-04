@@ -1,11 +1,52 @@
 {
   "name": "notion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Notion tools: search, read a page, list a database's rows, create a page and add text to one.",
   "provides": ["tool:notion_search", "tool:notion_get_page", "tool:notion_query_database", "tool:notion_create_page", "tool:notion_append"],
   "files": ["notion.exs"],
   "config": [
     {"key": "token", "label": "Integration token", "type": "secret", "hint": "The internal integration secret, from notion.so/profile/integrations. Write it as ${ENV_VAR} to keep it out of the settings file. The integration only sees the pages shared with it."},
     {"key": "writes", "label": "Allow writing", "type": "select", "options": ["no", "yes"], "hint": "No means read only: creating pages and adding text are refused. Even with yes, it can only write where the integration was given access."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Ferramentas do Notion: buscar, ler uma página, listar as linhas de um banco de dados, criar uma página e acrescentar texto a uma.",
+      "config": {
+        "token": {
+          "label": "Token da integração",
+          "hint": "O segredo da integração interna, em notion.so/profile/integrations. Escreva como ${ENV_VAR} para não ficar no arquivo de configuração. A integração só enxerga as páginas compartilhadas com ela."
+        },
+        "writes": {
+          "label": "Permitir escrita",
+          "hint": "no deixa só leitura: criar páginas e acrescentar texto são recusados. Mesmo com yes, só dá para escrever onde a integração recebeu acesso."
+        }
+      }
+    },
+    "pt-PT": {
+      "description": "Ferramentas do Notion: pesquisar, ler uma página, listar as linhas de uma base de dados, criar uma página e acrescentar texto a uma.",
+      "config": {
+        "token": {
+          "label": "Token da integração",
+          "hint": "O segredo da integração interna, em notion.so/profile/integrations. Escreve como ${ENV_VAR} para não ficar no ficheiro de configuração. A integração só vê as páginas partilhadas com ela."
+        },
+        "writes": {
+          "label": "Permitir escrita",
+          "hint": "no deixa só leitura: criar páginas e acrescentar texto são recusados. Mesmo com yes, só é possível escrever onde a integração recebeu acesso."
+        }
+      }
+    },
+    "es": {
+      "description": "Herramientas de Notion: buscar, leer una página, listar las filas de una base de datos, crear una página y añadir texto a una.",
+      "config": {
+        "token": {
+          "label": "Token de la integración",
+          "hint": "El secreto de la integración interna, en notion.so/profile/integrations. Escríbelo como ${ENV_VAR} para que no quede en el archivo de configuración. La integración solo ve las páginas compartidas con ella."
+        },
+        "writes": {
+          "label": "Permitir escritura",
+          "hint": "no deja solo lectura: crear páginas y añadir texto se rechazan. Incluso con yes, solo puede escribir donde la integración recibió acceso."
+        }
+      }
+    }
+  }
 }
