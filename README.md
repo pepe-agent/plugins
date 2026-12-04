@@ -14,6 +14,7 @@ pepe plugin install @jhonathas/jira
 | [`drive`](drive/) | Google Drive (read only): search files, read Docs, Sheets, Slides and text files | ready to try |
 | [`instagram`](instagram/) | Instagram (Business or Creator account): see the account and recent posts, publish a photo, a carousel or a reel | ready to try |
 | [`meta-ads`](meta-ads/) | Meta Ads (Facebook and Instagram): read campaigns and results, research audiences, build campaigns, ad sets, creatives and ads (always paused), edit, pause, duplicate and turn on within a budget limit | ready to try |
+| [`linkedin`](linkedin/) | LinkedIn (company page and personal profile): publish posts with pictures, video or a document, read the page's posts, comments, numbers and recent activity, answer and moderate comments, react | ready to try |
 
 More are planned: Zapier and Stripe (read only).
 
