@@ -1,0 +1,16 @@
+{
+  "name": "linkedin",
+  "version": "0.1.0",
+  "description": "LinkedIn tools for a company page and a personal profile: publish posts (text, link, pictures, video, document), read the page's posts, comments, numbers and recent activity, answer and moderate comments, react.",
+  "provides": ["tool:linkedin_connect", "tool:linkedin_status", "tool:linkedin_page", "tool:linkedin_posts", "tool:linkedin_post", "tool:linkedin_comments", "tool:linkedin_activity", "tool:linkedin_publish", "tool:linkedin_edit_post", "tool:linkedin_delete_post", "tool:linkedin_comment", "tool:linkedin_edit_comment", "tool:linkedin_delete_comment", "tool:linkedin_react"],
+  "files": ["linkedin.exs"],
+  "config": [
+    {"key": "client_id", "label": "Client ID", "type": "text", "hint": "From your LinkedIn app's Auth tab. Step by step in the README."},
+    {"key": "client_secret", "label": "Client secret", "type": "secret", "hint": "From the same Auth tab. Write it as ${ENV_VAR} to keep it out of the settings file."},
+    {"key": "access", "label": "What the app can do", "type": "select", "options": ["page", "profile"], "hint": "page: the app has the Community Management API (a company page, and posting as yourself). profile: the app only has Share on LinkedIn (posting as yourself, nothing else)."},
+    {"key": "organization_id", "label": "Page number", "type": "text", "hint": "The number that identifies the company page (not its name). After signing in, the linkedin_status tool lists the pages you manage with their numbers."},
+    {"key": "writes", "label": "Allow writing", "type": "select", "options": ["no", "page", "me", "both"], "hint": "No means read only. Otherwise the agent can publish, comment, react and delete as the page, as you, or both. Each write still asks for approval unless you pre-approve it."},
+    {"key": "public_url", "label": "Pepe's public address", "type": "text", "hint": "Like https://pepe.example.com. LinkedIn sends you back here after you sign in. Leave empty to use the address Pepe already knows (PEPE_PUBLIC_URL)."},
+    {"key": "api_version", "label": "API version", "type": "text", "hint": "Optional. Like 202611. Leave empty for the plugin's default."}
+  ]
+}
