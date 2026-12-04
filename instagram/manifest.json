@@ -1,6 +1,6 @@
 {
   "name": "instagram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Instagram tools for a Business or Creator account: see the account and its recent posts, and publish a photo, a carousel or a reel.",
   "provides": ["tool:instagram_account", "tool:instagram_recent_posts", "tool:instagram_publish_photo", "tool:instagram_publish_carousel", "tool:instagram_publish_reel"],
   "files": ["instagram.exs"],
@@ -9,5 +9,70 @@
     {"key": "ig_user_id", "label": "Instagram account id", "type": "text", "hint": "The number that identifies the Instagram account (not the @name). Step by step in the README."},
     {"key": "writes", "label": "Allow publishing", "type": "select", "options": ["no", "yes"], "hint": "No means read only: publishing is refused. With yes, the agent can publish posts that everyone sees, and each one still asks for approval unless you pre-approve it."},
     {"key": "api_version", "label": "Graph API version", "type": "text", "hint": "Optional. Like v23.0. Leave empty for the plugin's default."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Ferramentas do Instagram para uma conta Business ou Creator: ver a conta e os posts recentes, e publicar uma foto, um carrossel ou um reel.",
+      "config": {
+        "access_token": {
+          "label": "Token de acesso",
+          "hint": "Um token de acesso da Meta de longa duração, com as permissões instagram_basic e instagram_content_publish. O token de um system user não expira. Escreva como ${ENV_VAR} para não ficar no arquivo de configuração."
+        },
+        "ig_user_id": {
+          "label": "ID da conta do Instagram",
+          "hint": "O número que identifica a conta do Instagram (não é o @nome). O passo a passo está no README."
+        },
+        "writes": {
+          "label": "Permitir publicação",
+          "hint": "no deixa só leitura: publicar é recusado. Com yes, o agente pode publicar posts que todo mundo vê, e cada um ainda pede aprovação, a não ser que você pré-aprove."
+        },
+        "api_version": {
+          "label": "Versão da Graph API",
+          "hint": "Opcional. Como v23.0. Vazio usa o padrão do plugin."
+        }
+      }
+    },
+    "pt-PT": {
+      "description": "Ferramentas do Instagram para uma conta Business ou Creator: ver a conta e as publicações recentes, e publicar uma foto, um carrossel ou um reel.",
+      "config": {
+        "access_token": {
+          "label": "Token de acesso",
+          "hint": "Um token de acesso da Meta de longa duração, com as permissões instagram_basic e instagram_content_publish. O token de um system user não expira. Escreve como ${ENV_VAR} para não ficar no ficheiro de configuração."
+        },
+        "ig_user_id": {
+          "label": "ID da conta do Instagram",
+          "hint": "O número que identifica a conta do Instagram (não é o @nome). O passo a passo está no README."
+        },
+        "writes": {
+          "label": "Permitir publicação",
+          "hint": "no deixa só leitura: publicar é recusado. Com yes, o agente pode publicar o que toda a gente vê, e cada publicação continua a pedir aprovação, a menos que a pré-aproves."
+        },
+        "api_version": {
+          "label": "Versão da Graph API",
+          "hint": "Opcional. Como v23.0. Vazio usa o valor por omissão do plugin."
+        }
+      }
+    },
+    "es": {
+      "description": "Herramientas de Instagram para una cuenta Business o Creator: ver la cuenta y sus publicaciones recientes, y publicar una foto, un carrusel o un reel.",
+      "config": {
+        "access_token": {
+          "label": "Token de acceso",
+          "hint": "Un token de acceso de Meta de larga duración, con los permisos instagram_basic e instagram_content_publish. El token de un system user no caduca. Escríbelo como ${ENV_VAR} para que no quede en el archivo de configuración."
+        },
+        "ig_user_id": {
+          "label": "ID de la cuenta de Instagram",
+          "hint": "El número que identifica la cuenta de Instagram (no es el @nombre). El paso a paso está en el README."
+        },
+        "writes": {
+          "label": "Permitir publicar",
+          "hint": "no deja solo lectura: publicar se rechaza. Con yes, el agente puede publicar lo que todo el mundo ve, y cada publicación sigue pidiendo aprobación, salvo que la apruebes de antemano."
+        },
+        "api_version": {
+          "label": "Versión de la Graph API",
+          "hint": "Opcional. Como v23.0. Vacío usa el valor por defecto del plugin."
+        }
+      }
+    }
+  }
 }

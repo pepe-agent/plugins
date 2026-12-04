@@ -68,6 +68,7 @@ If something is wrong the tool says what: the token expired or was revoked (crea
 - A caption can have up to 2,200 characters (hashtags included); longer is refused before anything is sent.
 - The extra protection for text that comes from Instagram (the run stops honoring `auto_approve` once it has read the account or its posts) needs a Pepe that knows `outside_content?/0`, from the release after 0.20. On an older Pepe the plugin works and still frames the text as quoted material.
 - Installing shows a `caution` from Pepe's scan: the plugin reads environment variables (for the token) and uses the network. That is what it is for.
+- The Configure form follows Pepe's language (Brazilian Portuguese, Portuguese from Portugal and Spanish; English otherwise). On a Pepe up to 0.23 the fields show in English.
 
 ---
 

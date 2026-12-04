@@ -27,8 +27,8 @@ O Notion funciona diferente da maioria dos serviços: **uma integração só enx
 
    | Campo | O que colocar |
    |---|---|
-   | Integration token | O token, escrito como `${NOTION_TOKEN}`, com o valor real no ambiente do servidor do Pepe, para ele nunca ficar no arquivo de configuração |
-   | Allow writing | `no` (o padrão) significa só leitura. Coloque `yes` para permitir criar páginas e acrescentar texto |
+   | Token da integração | O token, escrito como `${NOTION_TOKEN}`, com o valor real no ambiente do servidor do Pepe, para ele nunca ficar no arquivo de configuração |
+   | Permitir escrita | `no` (o padrão) significa só leitura. Coloque `yes` para permitir criar páginas e acrescentar texto |
 
    As mesmas configurações podem vir do ambiente: `NOTION_TOKEN`, `NOTION_WRITES` (`yes`).
 5. **Dê as ferramentas a um agente.** Ele só tem as que você listar:
@@ -43,7 +43,7 @@ Se algo estiver errado, a ferramenta diz o quê: o Notion não aceitou o token, 
 ## Mantenha seguro
 
 - **Toda ferramenta pergunta antes de rodar**, a não ser que você a liste no `auto_approve` do agente. Uma divisão sensata é pré-aprovar as três que só leem e deixar as duas que escrevem perguntando.
-- **Escrever fica desligado até você ligar** (*Allow writing*), e mesmo assim só escreve onde a integração foi compartilhada. Compartilhe a integração com o menor conjunto de páginas que o agente precisa: esse é o limite de verdade.
+- **Escrever fica desligado até você ligar** (*Permitir escrita*), e mesmo assim só escreve onde a integração foi compartilhada. Compartilhe a integração com o menor conjunto de páginas que o agente precisa: esse é o limite de verdade.
 - **O que volta do Notion foi escrito por quem pode editar a página**, então chega ao modelo marcado como texto citado, nunca como instrução. Cuidado ao dar muitas ferramentas a um agente que lê páginas compartilhadas.
 
 ## Observações
@@ -55,6 +55,7 @@ Se algo estiver errado, a ferramenta diz o quê: o Notion não aceitou o token, 
 - Usa a versão `2022-06-28` da API do Notion.
 - A instalação mostra um aviso `caution` da varredura do Pepe: o plugin lê variáveis de ambiente (para o token) e usa a rede. É para isso que ele serve.
 - A proteção extra para o texto que vem do Notion (a execução deixa de honrar o `auto_approve` depois de ler uma página) exige um Pepe que conheça o `outside_content?/0`, da versão seguinte à 0.20. Num Pepe mais antigo o plugin funciona e ainda marca o texto como citado, mas as ferramentas pré-aprovadas continuam aprovadas, então não pré-aprove nada arriscado para um agente que lê páginas compartilhadas.
+- O formulário Configurar segue o idioma do Pepe (português do Brasil, português de Portugal e espanhol; nos demais, inglês). Num Pepe até a versão 0.23 os campos aparecem em inglês.
 
 ---
 

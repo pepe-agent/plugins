@@ -1,6 +1,6 @@
 {
   "name": "github",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "GitHub tools: search issues and pull requests, read one with its comments, read a file or list a folder, open an issue and comment.",
   "provides": ["tool:github_search", "tool:github_get_issue", "tool:github_get_file", "tool:github_create_issue", "tool:github_comment"],
   "files": ["github.exs"],
@@ -9,5 +9,70 @@
     {"key": "default_repo", "label": "Default repository", "type": "text", "hint": "Optional. Like owner/name. Used when a call names no repository."},
     {"key": "allowed_repos", "label": "Repositories the agent may change", "type": "text", "hint": "Required to open issues or comment; empty means read only. Comma separated, like owner/name or owner/*, or * for any repository. Searching and reading are never limited by it."},
     {"key": "api_url", "label": "API address", "type": "text", "hint": "Only for GitHub Enterprise Server, like https://git.example.com/api/v3. Leave empty for github.com."}
-  ]
+  ],
+  "i18n": {
+    "pt-BR": {
+      "description": "Ferramentas do GitHub: buscar issues e pull requests, ler uma com os comentários, ler um arquivo ou listar uma pasta, abrir uma issue e comentar.",
+      "config": {
+        "token": {
+          "label": "Token de acesso",
+          "hint": "Um personal access token do tipo fine-grained, criado em github.com/settings/personal-access-tokens. Escreva como ${ENV_VAR} para não ficar no arquivo de configuração."
+        },
+        "default_repo": {
+          "label": "Repositório padrão",
+          "hint": "Opcional. Como dono/nome. Usado quando uma chamada não diz o repositório."
+        },
+        "allowed_repos": {
+          "label": "Repositórios que o agente pode alterar",
+          "hint": "Obrigatório para abrir issues ou comentar; vazio deixa só leitura. Separados por vírgula, como dono/nome ou dono/*, ou * para qualquer repositório. Buscar e ler nunca são limitados por este campo."
+        },
+        "api_url": {
+          "label": "Endereço da API",
+          "hint": "Só para o GitHub Enterprise Server, como https://git.exemplo.com/api/v3. Deixe vazio para o github.com."
+        }
+      }
+    },
+    "pt-PT": {
+      "description": "Ferramentas do GitHub: pesquisar issues e pull requests, ler uma com os comentários, ler um ficheiro ou listar uma pasta, abrir uma issue e comentar.",
+      "config": {
+        "token": {
+          "label": "Token de acesso",
+          "hint": "Um personal access token do tipo fine-grained, criado em github.com/settings/personal-access-tokens. Escreve como ${ENV_VAR} para não ficar no ficheiro de configuração."
+        },
+        "default_repo": {
+          "label": "Repositório por omissão",
+          "hint": "Opcional. Como dono/nome. Usado quando uma chamada não indica o repositório."
+        },
+        "allowed_repos": {
+          "label": "Repositórios que o agente pode alterar",
+          "hint": "Obrigatório para abrir issues ou comentar; vazio deixa só leitura. Separados por vírgulas, como dono/nome ou dono/*, ou * para qualquer repositório. Pesquisar e ler nunca são limitados por este campo."
+        },
+        "api_url": {
+          "label": "Endereço da API",
+          "hint": "Só para o GitHub Enterprise Server, como https://git.exemplo.com/api/v3. Deixa vazio para o github.com."
+        }
+      }
+    },
+    "es": {
+      "description": "Herramientas de GitHub: buscar issues y pull requests, leer una con sus comentarios, leer un archivo o listar una carpeta, abrir una issue y comentar.",
+      "config": {
+        "token": {
+          "label": "Token de acceso",
+          "hint": "Un personal access token de tipo fine-grained, creado en github.com/settings/personal-access-tokens. Escríbelo como ${ENV_VAR} para que no quede en el archivo de configuración."
+        },
+        "default_repo": {
+          "label": "Repositorio por defecto",
+          "hint": "Opcional. Como propietario/nombre. Se usa cuando una llamada no indica el repositorio."
+        },
+        "allowed_repos": {
+          "label": "Repositorios que el agente puede cambiar",
+          "hint": "Obligatorio para abrir issues o comentar; vacío deja solo lectura. Separados por comas, como propietario/nombre o propietario/*, o * para cualquier repositorio. Buscar y leer nunca quedan limitados por este campo."
+        },
+        "api_url": {
+          "label": "Dirección de la API",
+          "hint": "Solo para GitHub Enterprise Server, como https://git.ejemplo.com/api/v3. Déjalo vacío para github.com."
+        }
+      }
+    }
+  }
 }
